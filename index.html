@@ -1,50 +1,218 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Larumbe Dynamics, LLC</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="images/LD_Logo.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Larumbe Dynamics</title>
+  <meta name="description" content="Larumbe Dynamics is an independent research and software lab in the San Francisco Bay Area, building autonomous AI systems for science, quantitative models of AI progress, and interactive books.">
+  <meta property="og:title" content="Larumbe Dynamics">
+  <meta property="og:description" content="Autonomous research systems, and the discipline to check them.">
+  <meta property="og:image" content="https://larumbedynamics.com/images/LD_Logo.png">
+  <link rel="icon" href="images/LD_favicon_64.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="body-container">
-    <!-- Header -->
-    <header class="header">
-      <div class="container">
-        <h1 class="logo"><a href="index.html">Larumbe Dynamics, LLC</a></h1>
-        <nav class="navigation">
-          <a href="index.html">About Us</a>
-          <a href="projects.html">Projects</a>
-          <a href="contact.html">Contact</a>
-        </nav>
-      </div>
-    </header>
 
-    <!-- Hero Section -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="Larumbe Dynamics, home">
+        <svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true">
+          <rect width="1024" height="1024" rx="96" fill="currentColor"/>
+          <path d="M205 205H410V614H614V205A307 307 0 0 1 614 819H205Z" fill="#fff"/>
+        </svg>
+        <span>Larumbe Dynamics</span>
+      </a>
+      <nav class="nav">
+        <a href="#focus">Focus</a>
+        <a href="#work">Work</a>
+        <a href="#approach">Approach</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
     <section class="hero">
-      <div class="hero-content">
-        <h2>Advancing Education with Technology</h2>
-        <p>Creating tools that empower learners, spark creativity, and drive educational growth.</p>
-        <a href="projects.html" class="cta-button">Explore our projects</a>
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Independent research &amp; software lab · San Francisco Bay Area</p>
+          <h1>Autonomous research systems, <em>and the discipline to check them.</em></h1>
+          <p class="lede">We build AI agents that carry out real scientific work end to end, and the gates, audits and preregistration that make their results worth trusting. Alongside, we model where AI progress is heading and turn the classics into books you can step inside.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#work">See the work</a>
+            <a class="btn btn-ghost" href="#contact">Get in touch</a>
+          </div>
+        </div>
+
+        <figure class="figure" aria-labelledby="fig1-cap">
+          <div class="figure-head">
+            <span>Fig. 1</span>
+            <span>Δ flux (ppm) vs. orbital phase</span>
+          </div>
+          <svg id="lightcurve" viewBox="0 0 560 320" role="img" aria-label="A phase-folded light curve: scattered brightness measurements that dip in the middle as a planet crosses its star, with a fitted transit model drawn through them."></svg>
+          <figcaption id="fig1-cap">A planet crossing its star dims it by a few parts in ten thousand. Our agents are built to find that dip, and then to try hard to explain it away.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- About Section -->
-    <section class="about" id="about">
-      <div class="container">
-        <h2>About Us</h2>
-        <p>Larumbe Dynamics, LLC is dedicated to crafting digital solutions that bridge technology and education. Our mission is to create meaningful and engaging experiences that encourage creativity, critical thinking, and lifelong learning.</p>
-        <a href="projects.html" class="cta-link">Learn more</a>
+    <!-- Focus -->
+    <section class="section" id="focus">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">01 — Focus</p>
+          <h2>What we work on</h2>
+        </div>
+        <div class="focus-grid">
+          <article class="focus">
+            <span class="focus-num">A</span>
+            <h3>Agentic science</h3>
+            <p>Multi-agent pipelines that plan, run and close scientific analyses on their own: frozen protocols, fixture-tested gates, and a ledger for every number that enters the record. Our first domain is exoplanet candidate vetting in NASA TESS photometry.</p>
+          </article>
+          <article class="focus">
+            <span class="focus-num">B</span>
+            <h3>AI forecasting &amp; alignment</h3>
+            <p>Quantitative models of AI progress and recursive self-improvement, with explicit uncertainty, alongside close reading of the alignment and interpretability literature.</p>
+          </article>
+          <article class="focus">
+            <span class="focus-num">C</span>
+            <h3>Interactive books</h3>
+            <p>Classic texts, from Plato and Homer to Spinoza and Turing, staged as illustrated, fully narrated scenes in which the reader has a part to play.</p>
+          </article>
+          <article class="focus">
+            <span class="focus-num">D</span>
+            <h3>Applied tools</h3>
+            <p>Small, sharp software where we need it: quantitative-finance practice, voice analysis, and consumer apps such as Paintatronics.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="container">
-        <p>&copy; 2024 Larumbe Dynamics, LLC. All rights reserved.</p>
+    <!-- Work -->
+    <section class="section section-alt" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">02 — Selected work</p>
+          <h2>Projects</h2>
+        </div>
+
+        <div class="work-list">
+          <article class="work">
+            <div class="work-meta">
+              <span class="tag">Research</span>
+              <span class="status">Active</span>
+            </div>
+            <div class="work-body">
+              <div>
+                <h3>Exoplanet candidate verification</h3>
+                <p>An orchestrated team of AI agents that takes TESS planet candidates through detection, vetting and statistical validation. Each run is preregistered and frozen before it starts; a coordinator dispatches the work, and independent reviewers check the result before it is closed. The aim is a pipeline whose negatives are as trustworthy as its positives.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="work">
+            <div class="work-meta">
+              <span class="tag">Research</span>
+              <span class="status">Active</span>
+            </div>
+            <div class="work-body">
+              <div>
+                <h3>Recursive self-improvement model</h3>
+                <p>A quantitative model of how AI systems that help build their successors could compress timelines, from compute and capital ramps to the step length of each generation, reported as ranges rather than point forecasts.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="work">
+            <div class="work-meta">
+              <span class="tag">Books</span>
+              <span class="status">In progress</span>
+            </div>
+            <div class="work-body">
+              <div>
+                <h3>The Shelf</h3>
+                <p>A library of interactive books: the <i>Phaedrus</i> and the <i>Symposium</i>, Ovid's <i>Amores</i>, the <i>Odyssey</i>, Thucydides on the war at sea, Spinoza's <i>Ethics</i>, Turing's 1950 paper, and original fiction. Every line is voiced, and every scene is drawn.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="work work-app">
+            <div class="work-meta">
+              <span class="tag">App</span>
+              <span class="status">iOS</span>
+            </div>
+            <div class="work-body">
+              <img class="app-icon" src="images/paintatronics_icon_256.png" alt="Paintatronics app icon" width="88" height="88" loading="lazy">
+              <div>
+                <h3>Paintatronics™</h3>
+                <p>A pixel-art puzzle game: solve each grid to reveal an image and a fact about dinosaurs, animals, food and more. Our first product.</p>
+                <div class="links">
+                  <a href="https://apps.apple.com/us/app/paintatronics/id6738538897" target="_blank" rel="noopener">App Store ↗</a>
+                  <a href="https://paintatronics.com" target="_blank" rel="noopener">paintatronics.com ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
-    </footer>
-  </div>
+    </section>
+
+    <!-- Approach -->
+    <section class="section" id="approach">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">03 — Approach</p>
+          <h2>How we work</h2>
+        </div>
+        <ol class="principles">
+          <li>
+            <h3>Decide before you look.</h3>
+            <p>Thresholds, tests and stopping rules are written down and frozen before the data is touched.</p>
+          </li>
+          <li>
+            <h3>Agents do the work, not the judging.</h3>
+            <p>Agents execute. Independent review, fixtures and human sign-off decide what counts.</p>
+          </li>
+          <li>
+            <h3>Report the null.</h3>
+            <p>A careful "no planet here" is a result. So is a forecast whose interval is honestly wide.</p>
+          </li>
+          <li>
+            <h3>Make it legible.</h3>
+            <p>Whether it is a paper, a model or a book, it should be something a curious person can follow.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact">
+      <div class="wrap contact-inner">
+        <div>
+          <p class="kicker">04 — Contact</p>
+          <h2>Collaborations, questions, ideas.</h2>
+          <p class="lede">We are happy to hear from researchers, builders and readers.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-mail" href="mailto:support@larumbedynamics.com">support@larumbedynamics.com</a>
+          <p>San Francisco Bay Area, California</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2024–2026 Larumbe Dynamics, LLC</span>
+      <span class="mono">larumbedynamics.com</span>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
 </body>
 </html>
