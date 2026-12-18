@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontier solve-date model</title>
+<meta name="claude:search" content="An interactive Monte Carlo model of when 74 major unsolved research problems may be solved. Sliders set frontier AI lab investment, research customers' AI spend, conventional research funding, lab automation and the return on compute; a chart and a table show expected solutions by year, the chance of solving each problem by 2035 and 2050, and years pulled forward. A simulator and scenario explorer in the style of a policy model.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e9edf1);--soft:light-dark(#5a6573,#9aa6b4);--rule:light-dark(#dfe3e8,#2a323b);--panel:light-dark(#f4f6f8,#171d23);--yel:#ffd84a;--acc:light-dark(#1f5fbf,#7fb0ff);--base:light-dark(#9aa3ad,#6c7682);--up:light-dark(#137a43,#5fd394)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.08;margin:0 0 8px;font-weight:700}
+h2{font-size:22px;margin:0 0 12px;font-weight:700}
+p{margin:0 0 10px;max-width:70ch}
+.sub{color:var(--soft);font-size:15px}
+.top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+.figs{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 6px}
+.fig{padding:12px 16px;border-radius:10px;background:var(--panel)}
+.fig.key{background:var(--yel);color:#101418}
+.fig b{display:block;font-size:32px;line-height:1.1}
+.fig span{font-size:13px}
+svg{display:block;width:100%}
+.panel{background:var(--panel);border-radius:12px;padding:18px}
+.ctl{margin-bottom:14px}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:15px}
+.ctl output{font-weight:700;color:var(--acc);white-space:nowrap}
+.ctl small{display:block;color:var(--soft);font-size:13px}
+input[type=range]{width:100%;height:32px;accent-color:var(--acc)}
+select,button{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:0 12px}
+button{cursor:pointer;font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.presets button.on{background:var(--ink);color:var(--bg)}
+hr{border:0;border-top:1px solid var(--rule);margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600;cursor:pointer;white-space:nowrap}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:6px;border-radius:3px;background:var(--rule);position:relative;margin-top:4px;min-width:80px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--base)}
+.bar u{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--acc);border-radius:2px;text-decoration:none}
+.up{color:var(--up);font-weight:700}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.note{font-size:13px;color:var(--soft)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<div class="band"><div class="wrap">
+<h1 id="headline">How much does AI investment pull frontier problems forward?</h1>
+<p class="sub">Expected number of the 69 still-open problems solved each year, current investment against your settings. 2,000 simulated futures per run; the five AI-claimed 2026 mathematics proofs are counted as solved.</p>
+<div class="top">
+<div>
+<div class="figs">
+<div class="fig key"><b id="f50">–</b><span>expected solved by 2050, your settings</span></div>
+<div class="fig"><b id="f35">–</b><span>expected solved by 2035</span></div>
+<div class="fig"><b id="fpv">–</b><span>present value gained vs current investment</span></div>
+</div>
+<svg id="chart" height="300" role="img" aria-label="Expected problems solved by year"></svg>
+<p class="note"><span style="color:var(--base);font-weight:700">Grey</span>: current investment. <span style="color:var(--acc);font-weight:700">Blue</span>: your settings. Same assumptions for both, so the gap is the effect of investment alone.</p>
+</div>
+<div class="panel">
+<div class="presets" id="presets"></div>
+<div class="ctl"><label for="lab">Frontier AI lab investment <output id="o-lab"></output></label><input type="range" id="lab" min="100" max="2000" step="10" value="400"><small>Training compute and model research, US, per year. Today about $400B.</small></div>
+<div class="ctl"><label for="cust">Research customers' AI spend <output id="o-cust"></output></label><input type="range" id="cust" min="5" max="300" step="5" value="30"><small>Universities, national labs, biotech and institutes buying model access and AI-run labs. Modeled baseline $30B.</small></div>
+<div class="ctl"><label for="conv">Extra conventional funding <output id="o-conv"></output></label><input type="range" id="conv" min="0" max="50" step="0.5" value="0"><small>People, instruments and facilities, split evenly across</small>
+<select id="target" aria-label="Where extra conventional funding goes" style="margin-top:6px;width:100%"></select></div>
+<div class="ctl"><label for="auto">Lab automation <output id="o-auto"></output></label><input type="range" id="auto" min="1" max="4" step="0.1" value="1"><small>Raises the experiment ceiling that compute alone cannot lift.</small></div>
+<hr>
+<div class="ctl"><label for="beta">Return on compute (β) <output id="o-beta"></output></label><input type="range" id="beta" min="0.1" max="0.5" step="0.01" value="0.25"><small>The least known parameter. 0.12 pessimistic, 0.25 central, 0.40 optimistic.</small></div>
+<div class="ctl"><label for="price">Compute price-performance gain <output id="o-price"></output></label><input type="range" id="price" min="1.1" max="1.6" step="0.01" value="1.35"><small>Per year.</small></div>
+<div class="ctl"><label for="rate">Discount rate (real) <output id="o-rate"></output></label><input type="range" id="rate" min="1" max="7" step="0.5" value="3"><small>3% and 7% federal default, 2% low-rate view.</small></div>
+</div>
+</div>
+</div></div>
+<div class="band" style="background:var(--panel)"><div class="wrap">
+<h2>Problem by problem</h2>
+<div class="tools"><select id="fcl" aria-label="Filter by cluster"></select><select id="sort" aria-label="Sort by"><option value="gain">Sort: biggest gain by 2050</option><option value="p50">Sort: most likely by 2050</option><option value="yrs">Sort: most years pulled forward</option><option value="id">Sort: problem ID</option></select></div>
+<div class="scroll"><table class="stack" id="tbl"><thead><tr><th>Problem</th><th>Chance by 2035</th><th>Chance by 2050</th><th>Median solve year</th><th>Years earlier</th><th>Binding in 2035</th></tr></thead><tbody></tbody></table></div>
+<p class="note" style="margin-top:12px">Chance columns show current investment → your settings. "Years earlier" is the drop in the expected solve year, counting unsolved-by-2050 as 2051. Binding constraint: AI capability where the AI speed-up is below the problem's experiment ceiling and AI can do most of the work; experiments where the ceiling binds; otherwise people and labs.</p>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>How the model works</h2>
+<p>Each open problem has a difficulty: the effective researcher-years still needed, drawn at random from a log-normal fitted so that current investment reproduces the survey's first-pass odds for 2035 and 2050. Each year a problem gains its researchers' effort times an AI speed-up, 1 + τ·a·(m − 1), capped by an experiment ceiling. τ is the share of the work AI can do (near 1 for proofs), a the share of the field using frontier AI (driven by research customers' spend), and m the research multiplier, which grows with cumulative frontier compute to the power β. When a problem is solved, problems downstream of it get easier by the dependency weight (241 links).</p>
+<p class="note">First-pass model from the US frontier research survey, December 2026. Inputs are modeled and mostly low confidence; values are central estimates in 2026 US dollars, counted only to 2050. Not a forecast.</p>
+</div></div>
+<script>
+{
+const DATA={"cl":{"M":"Mathematics","P":"Physics","L":"Life sciences","D":"Medicine","S":"Mind and society","E":"Earth and space","G":"Energy and materials","C":"Computing and AI"},"p":[["C01","Deep learning theory and interpretability","C",1732.1,929.52,0.7,10.0,153870.0,3.002,1000,0],["C02","AI alignment","C",2449.5,2123.21,0.5,5.0,608710.0,2.626,20000,0],["C03","Verified software at scale","C",2449.5,937.34,0.9,30.0,76182.0,2.171,2000,0],["C04","Energy cost of computation (beyond-CMOS, reversible and neuromorphic computing)","C",4899.0,2800.0,0.35,2.0,418070.0,1.428,1500,0],["C05","Robust general-purpose robotics","C",17320.5,26366.65,0.45,3.0,579790.0,1.294,10000,0],["C06","Reliable automated science (AI that runs research end to end)","C",5477.2,7369.87,0.75,8.0,231690.0,1.995,20000,0],["D01","Metastatic solid tumors (curing or controlling metastasis)","D",45825.8,29664.79,0.25,1.8,33298000.0,2.071,7500,0],["D02","Pancreatic cancer","D",4582.6,1941.65,0.3,2.0,779190.0,1.718,600,0],["D03","Early cancer detection (multi-cancer blood tests)","D",3162.3,1200.0,0.4,1.5,80131.0,1.164,600,0],["D04","Biological aging and healthy lifespan","D",4899.0,2355.84,0.35,2.5,893960.0,1.624,38000,0],["D05","Alzheimer's disease","D",21213.2,9380.83,0.25,1.7,1225900.0,1.353,6000,0],["D06","Parkinson's disease and ALS (amyotrophic lateral sclerosis)","D",8485.3,3108.05,0.3,1.8,823670.0,1.457,800,0],["D07","Autoimmunity (restoring immune tolerance: type 1 diabetes, lupus, MS)","D",14142.1,6074.54,0.35,2.0,1212900.0,1.825,1500,0],["D08","Antimicrobial resistance (AMR)","D",4242.6,1624.81,0.5,3.0,1942100.0,2.044,1000,0],["D09","Treatment-resistant depression","D",2449.5,633.56,0.3,1.8,188560.0,2.14,900,0],["D10","Schizophrenia mechanism and treatment","D",3162.3,1406.41,0.3,1.7,468820.0,1.672,2500,0],["D11","Protein and drug design for \"undruggable\" targets","D",6324.6,4092.68,0.8,6.0,204160.0,2.302,2000,0],["D12","HIV cure","D",1897.4,571.66,0.35,2.0,162170.0,1.529,500,0],["D13","Universal vaccines (influenza, coronaviruses)","D",2449.5,821.58,0.45,2.5,273420.0,1.85,2500,0],["D14","Organ regeneration and replacement","D",4899.0,1649.09,0.25,1.5,321100.0,1.338,900,0],["D15","Chronic pain and non-opioid analgesia","D",4582.6,1785.36,0.4,2.0,293260.0,1.805,1500,0],["D16","Pandemic prediction and prevention","D",2449.5,1133.62,0.55,3.0,1159700.0,2.101,4000,0],["E01","Climate sensitivity (narrowing the range, cloud feedbacks)","E",948.7,561.25,0.5,3.0,56328.0,1.822,400,0],["E02","Carbon removal at gigaton scale and low cost","E",3464.1,2400.0,0.2,1.3,403620.0,1.104,1500,0],["E03","Ice-sheet stability and sea-level rise","E",632.5,407.92,0.3,1.8,35716.0,1.148,200,0],["E04","Earthquake prediction","E",632.5,229.78,0.35,2.0,1365400.0,2.561,120,0],["E05","Subseasonal-to-seasonal weather prediction","E",1264.9,774.6,0.65,6.0,39991.0,2.302,200,0],["E06","Ecosystem collapse and biodiversity loss prediction","E",2449.5,632.46,0.4,2.0,266160.0,1.462,150,0],["E07","Life beyond Earth","E",1732.1,1159.57,0.15,1.2,480990.0,1.841,60,0],["E08","Advanced propulsion and in-space manufacturing","E",14142.1,6164.41,0.25,1.5,407760.0,1.271,700,0],["G01","Economical fusion power","G",7746.0,4487.76,0.25,1.6,353400.0,1.065,1000,0],["G02","Room-temperature, ambient-pressure superconductors","G",1264.9,220.79,0.5,4.0,2349800.0,2.946,500,0],["G03","Grid-scale energy storage","G",7746.0,2939.39,0.35,2.0,158110.0,1.29,500,0],["G04","First-principles materials design","G",4582.6,1033.2,0.6,6.0,332130.0,2.204,1000,0],["G05","Artificial photosynthesis and solar fuels","G",1264.9,189.84,0.4,2.5,119780.0,1.441,150,0],["G06","Ambient-condition nitrogen fixation (a Haber\u2013Bosch alternative)","G",519.6,145.88,0.4,2.5,40012.0,1.685,200,0],["G07","Fault-tolerant quantum computing","G",8485.3,5798.28,0.4,2.5,129580.0,1.217,500,0],["L01","Origin of life (abiogenesis)","L",519.6,73.48,0.35,2.5,207120.0,2.035,60,0],["L02","Genotype-phenotype map and morphogenesis","L",6928.2,1612.45,0.55,4.0,1459600.0,1.62,900,0],["L03","Kinome and signaling networks","L",10954.5,9207.61,0.65,5.0,1998100.0,1.784,1500,0],["L04","Chemical reaction networks (CRNs) and biological network dynamics","L",154.9,30.0,0.85,30.0,28051.0,2.729,120,0],["L05","Whole-cell simulation","L",1000.0,534.79,0.7,6.0,153290.0,1.929,1200,0],["L06","The immune system's code (predicting immune recognition and response)","L",14142.1,8024.34,0.7,6.0,2085100.0,1.87,2000,0],["L07","Microbiome causality","L",5196.2,1581.14,0.35,2.5,720280.0,1.626,600,0],["L08","Synthetic life from non-living parts","L",692.8,224.5,0.45,3.5,117750.0,1.94,300,0],["M01","Riemann Hypothesis (RH) and generalized RH for Dirichlet L-functions","M",244.9,23.81,0.95,50.0,0,0.3,3,1],["M02","Navier\u2013Stokes existence and smoothness","M",244.9,24.49,0.95,100.0,0,0.3,2,1],["M03","P vs NP","M",458.3,27.75,0.9,30.0,219300.0,2.31,50,0],["M04","Yang\u2013Mills existence and mass gap","M",86.6,10.0,0.85,40.0,4163.7,2.241,1,0],["M05","Hodge conjecture","M",173.2,12.25,0.8,20.0,43266.0,2.375,1,0],["M06","Birch and Swinnerton-Dyer (BSD) conjecture","M",158.1,10.72,0.8,20.0,38787.0,2.33,1,0],["M07","Hilbert's 16th problem, second part","M",20.0,2.83,0.85,40.0,1101.4,3.042,0.3,0],["M08","Langlands program","M",316.2,18.97,0.75,15.0,302060.0,2.463,3,0],["M09","Twin prime conjecture","M",54.8,4.9,0.9,40.0,7570.6,2.563,0.3,0],["M10","Goldbach conjecture (strong form)","M",20.0,1.73,0.9,40.0,2846.6,2.572,0.1,0],["M11","abc conjecture","M",34.6,4.79,0.95,50.0,0,0.3,1,1],["M12","Optimal matrix multiplication (exponent \u03c9 = 2)","M",49.0,9.95,0.95,60.0,0,0.3,1,1],["M13","Unique Games Conjecture and hardness of approximation","M",86.6,10.72,0.95,60.0,0,0.3,0.5,1],["P01","Quantum gravity (including the black hole information problem)","P",1200.0,78.17,0.5,5.0,2852600.0,2.748,30,0],["P02","Cosmological constant problem","P",154.9,8.94,0.6,8.0,1327400.0,3.38,10,0],["P03","Nature of dark matter","P",2121.3,194.16,0.2,1.5,198970.0,1.758,20,0],["P04","Nature of dark energy","P",1414.2,310.4,0.3,2.0,206420.0,2.467,20,0],["P05","Quantum measurement problem","P",100.0,9.8,0.4,3.0,438060.0,3.234,5,0],["P06","Predictive theory of turbulence","P",3162.3,324.96,0.7,5.0,691630.0,2.687,80,0],["P07","Matter-antimatter asymmetry and neutrino masses","P",1936.5,694.98,0.15,1.3,173620.0,1.283,15,0],["P08","Physics beyond the Standard Model (hierarchy and strong CP problems)","P",3162.3,346.19,0.3,1.5,1227600.0,2.023,30,0],["P09","Mechanism of high-temperature (cuprate) superconductivity","P",600.0,65.73,0.55,4.0,83471.0,2.698,30,0],["S01","The neural code","S",8660.3,1581.14,0.45,2.5,1352300.0,1.35,1000,0],["S02","Hard problem of consciousness","S",600.0,34.64,0.25,1.5,384580.0,1.673,50,0],["S03","Human connection and social psychology","S",4899.0,273.86,0.3,1.5,697150.0,1.511,500,0],["S04","Causes of economic growth and falling research productivity","S",1732.1,259.81,0.5,3.0,2558400.0,2.771,1000,0],["S05","The replication crisis (reliable social and biomedical science)","S",1000.0,100.0,0.6,4.0,230870.0,2.195,150,0],["S06","Political polarization","S",1414.2,129.61,0.3,1.5,311800.0,1.556,500,0],["S07","Education at scale (the two-sigma tutoring gain for everyone)","S",8660.3,1615.55,0.6,3.0,972370.0,1.637,5000,0]],"e":[[0,1,0.4],[0,67,0.15],[0,5,0.1],[5,0,0.2],[67,0,0.1],[1,5,0.3],[1,4,0.1],[1,21,0.05],[2,1,0.15],[47,1,0.05],[2,5,0.2],[2,36,0.05],[5,2,0.2],[47,2,0.05],[3,5,0.1],[3,4,0.15],[3,0,0.05],[33,3,0.25],[31,3,0.2],[36,3,0.05],[4,5,0.3],[4,70,0.15],[4,29,0.1],[32,4,0.1],[33,4,0.05],[5,70,0.3],[5,33,0.3],[5,16,0.3],[5,41,0.25],[5,52,0.2],[5,71,0.25],[71,5,0.15],[6,7,0.4],[16,6,0.3],[42,6,0.3],[8,6,0.2],[16,7,0.4],[8,7,0.3],[71,8,0.1],[9,10,0.3],[9,6,0.2],[9,11,0.2],[41,9,0.2],[38,9,0.2],[10,11,0.2],[67,10,0.1],[16,11,0.2],[42,12,0.4],[19,12,0.2],[13,21,0.2],[16,13,0.3],[43,13,0.2],[14,15,0.2],[67,14,0.35],[71,14,0.2],[16,14,0.15],[15,14,0.2],[67,15,0.45],[38,15,0.25],[41,15,0.15],[16,15,0.15],[16,10,0.2],[16,17,0.25],[16,18,0.35],[16,20,0.3],[16,12,0.2],[39,16,0.25],[41,16,0.3],[33,16,0.15],[17,18,0.2],[17,12,0.1],[42,17,0.4],[39,17,0.15],[18,21,0.4],[18,17,0.15],[42,18,0.5],[5,18,0.15],[19,9,0.25],[38,19,0.45],[12,19,0.35],[44,19,0.2],[41,19,0.15],[20,13,0.05],[67,20,0.3],[71,20,0.2],[21,13,0.2],[21,1,0.1],[42,21,0.25],[5,21,0.25],[16,21,0.2],[26,21,0.1],[22,24,0.15],[22,27,0.1],[22,26,0.05],[63,22,0.15],[5,22,0.1],[23,27,0.05],[33,23,0.2],[30,23,0.25],[32,23,0.1],[24,27,0.05],[63,24,0.1],[5,25,0.05],[63,25,0.03],[26,27,0.05],[63,26,0.1],[0,26,0.05],[27,21,0.1],[40,27,0.1],[28,37,0.2],[29,28,0.2],[37,28,0.45],[44,28,0.15],[33,29,0.1],[30,29,0.1],[30,35,0.05],[31,30,0.15],[33,30,0.15],[63,30,0.1],[31,32,0.05],[66,31,0.3],[33,31,0.3],[36,31,0.05],[32,35,0.05],[32,34,0.05],[33,32,0.2],[33,34,0.25],[33,35,0.25],[4,33,0.1],[36,33,0.15],[34,23,0.1],[34,32,0.1],[36,34,0.05],[35,23,0.05],[36,35,0.1],[36,66,0.3],[33,36,0.1],[31,36,0.05],[37,44,0.35],[37,41,0.1],[40,37,0.15],[4,37,0.2],[5,37,0.2],[38,16,0.1],[41,38,0.2],[39,38,0.2],[5,38,0.2],[39,6,0.3],[39,7,0.25],[39,12,0.2],[39,10,0.1],[39,41,0.25],[40,39,0.35],[5,39,0.25],[16,39,0.15],[40,41,0.2],[40,44,0.2],[40,34,0.1],[2,40,0.25],[0,40,0.1],[41,44,0.35],[41,21,0.05],[36,41,0.05],[16,42,0.2],[5,42,0.2],[39,42,0.15],[43,12,0.25],[43,14,0.1],[43,27,0.15],[42,43,0.25],[71,43,0.2],[4,43,0.1],[44,34,0.15],[4,44,0.25],[45,53,0.1],[45,54,0.1],[45,50,0.05],[45,5,0.2],[2,45,0.3],[46,63,0.1],[46,5,0.2],[2,46,0.3],[57,47,0.05],[56,47,0.03],[48,65,0.05],[48,58,0.05],[46,48,0.05],[49,50,0.05],[52,49,0.1],[2,49,0.2],[50,55,0.02],[52,50,0.3],[55,50,0.03],[51,40,0.05],[2,51,0.2],[52,45,0.05],[2,52,0.15],[53,54,0.2],[54,53,0.2],[2,55,0.3],[56,3,0.02],[56,0,0.02],[58,59,0.4],[58,62,0.15],[58,65,0.1],[36,58,0.05],[59,61,0.3],[59,65,0.1],[61,59,0.25],[60,65,0.3],[60,61,0.05],[65,60,0.3],[36,60,0.05],[61,58,0.05],[62,36,0.03],[62,68,0.03],[36,62,0.05],[63,29,0.1],[36,63,0.05],[0,63,0.05],[64,65,0.2],[64,60,0.05],[64,61,0.03],[65,64,0.2],[65,59,0.1],[66,33,0.1],[66,36,0.03],[33,66,0.2],[67,68,0.3],[68,1,0.05],[0,68,0.1],[69,14,0.05],[69,72,0.15],[71,69,0.2],[70,5,0.05],[71,70,0.1],[71,72,0.1],[71,73,0.1],[72,70,0.03],[73,70,0.1],[1,73,0.05]]};
+const Y0=2027,Y1=2050,NY=Y1-Y0+1;
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function normals(N,n,seed){const r=rng(seed),z=new Float64Array(N*n);for(let i=0;i<z.length;i+=2){const u=Math.max(r(),1e-12),v=r(),R=Math.sqrt(-2*Math.log(u));z[i]=R*Math.cos(2*Math.PI*v);if(i+1<z.length)z[i+1]=R*Math.sin(2*Math.PI*v)}return z}
+function traj(s){const m=[],a=[];let cum=3;for(let t=Y0;t<=Y1;t++){cum+=(s.lab/400)*Math.pow(s.price,t-2026);m.push(s.m0*Math.pow(cum/3,s.beta));const tm=2031-2.5*Math.log2(s.cust/30);a.push(0.15+0.8/(1+Math.exp(-(t-tm)/2)))}return{m,a}}
+// P rows: [id,name,cl,H0,S0,tau,smax,scale,sig,V,claimed]
+function simulate(D0,s,Z,N){const P=D0.p,n=P.length,E=D0.e,{m,a}=traj(s);
+ const out=new Float64Array(N*n);const adj=Array.from({length:n},()=>[]);for(const [j,k,w] of E)adj[j].push([k,w]);
+ const H=new Float64Array(n),cap=new Float64Array(n);
+ for(let i=0;i<n;i++){const p=P[i],ex=s.extra[i]||0,ratio=(p[4]+ex)/p[4];H[i]=p[3]*Math.min(Math.pow(ratio,0.6),5);cap[i]=p[6]*Math.sqrt(s.auto)*Math.min(Math.pow(ratio,0.3),3)}
+ const D=new Float64Array(n),acc=new Float64Array(n),done=new Uint8Array(n),nw=[];
+ for(let d=0;d<N;d++){for(let i=0;i<n;i++){const p=P[i];acc[i]=0;if(p[10]){done[i]=1;out[d*n+i]=2026}else{done[i]=0;D[i]=p[7]*Math.exp(p[8]*Z[d*n+i]);out[d*n+i]=2100}}
+  for(let y=0;y<NY;y++){nw.length=0;for(let i=0;i<n;i++){if(done[i])continue;const sp=Math.min(1+P[i][5]*a[y]*(m[y]-1),cap[i]);acc[i]+=H[i]*sp;if(acc[i]>=D[i]){done[i]=1;out[d*n+i]=Y0+y;nw.push(i)}}
+   for(const j of nw)for(const [k,w] of adj[j])D[k]*=(1-w)}}
+ return out}
+function summarize(D0,T,N,r){const n=D0.p.length,res=[];const curve=new Float64Array(NY);let pv=0;
+ for(let i=0;i<n;i++){const col=[];let c35=0,c50=0,ey=0,v=0;for(let d=0;d<N;d++){const t=T[d*n+i];col.push(t);if(t<=2035)c35++;if(t<=2050)c50++;ey+=Math.min(t,2051);if(t<=2050)v+=Math.exp(-r*(t-2026))}
+  col.sort((x,y)=>x-y);const med=col[Math.floor(N/2)];res.push({p35:c35/N,p50:c50/N,ey:ey/N,med,pv:D0.p[i][9]*v/N});pv+=D0.p[i][9]*v/N;
+  if(!D0.p[i][10])for(let y=0;y<NY;y++){let c=0;for(let d=0;d<N;d++)if(T[d*n+i]<=Y0+y)c++;curve[y]+=c/N}}
+ return{res,curve,pv}}
+
+
+const P=DATA.p,n=P.length,N=2000,Z=normals(N,n,7),$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PRE={"Current investment":{lab:400,cust:30,conv:0,auto:1},"AGI-accelerated":{lab:800,cust:150,conv:0,auto:2},"Labs ×5":{lab:2000,cust:30,conv:0,auto:1},"Customers ×10":{lab:400,cust:300,conv:0,auto:1},"+$10B conventional":{lab:400,cust:30,conv:10,auto:1}};
+$('presets').innerHTML=Object.keys(PRE).map(k=>`<button type="button" data-p="${esc(k)}">${esc(k)}</button>`).join('');
+const cls=Object.entries(DATA.cl);
+$('target').innerHTML='<option value="all">all open problems</option>'+cls.map(([k,v])=>`<option value="c:${k}">${esc(v)}</option>`).join('')+P.filter(p=>!p[10]).map(p=>`<option value="p:${esc(p[0])}">${esc(p[0]+' '+p[1])}</option>`).join('');
+$('fcl').innerHTML='<option value="">All clusters</option>'+cls.map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('');
+const fmt$=v=>v>=1000?`$${(v/1000).toFixed(v>=10000?0:1)}T`:`$${Math.round(v)}B`;
+const S=()=>({lab:+$('lab').value,cust:+$('cust').value,conv:+$('conv').value,auto:+$('auto').value,beta:+$('beta').value,price:+$('price').value,r:+$('rate').value/100,target:$('target').value});
+let base=null,scen=null,last='';
+function extra(s){const ex=new Array(n).fill(0);if(!s.conv)return ex;const pick=P.map((p,i)=>[p,i]).filter(([p])=>!p[10]&&(s.target==='all'||(s.target==='c:'+p[2])||(s.target==='p:'+p[0])));for(const [,i] of pick)ex[i]=s.conv*1000/pick.length;return ex}
+function bindOf(i,s){const p=P[i];if(p[10])return 'Solved (claimed)';const {m,a}=traj({lab:s.lab,cust:s.cust,beta:s.beta,m0:1.5,price:s.price});const ex=extra(s)[i],ratio=(p[4]+ex)/p[4];const cap=p[6]*Math.sqrt(s.auto)*Math.min(Math.pow(ratio,0.3),3);const want=1+p[5]*a[8]*(m[8]-1);return want>=cap?'Experiments':(p[5]>=0.6?'AI capability':'People and labs')}
+function run(){const s=S();
+ $('o-lab').textContent=`$${s.lab}B/yr`;$('o-cust').textContent=`$${s.cust}B/yr`;$('o-conv').textContent=`+$${s.conv}B/yr`;$('o-auto').textContent=`${s.auto.toFixed(1)}×`;$('o-beta').textContent=s.beta.toFixed(2);$('o-price').textContent=`${s.price.toFixed(2)}×`;$('o-rate').textContent=`${(s.r*100).toFixed(1)}%`;
+ for(const b of document.querySelectorAll('#presets button')){const q=PRE[b.dataset.p];b.classList.toggle('on',q.lab===s.lab&&q.cust===s.cust&&q.conv===s.conv&&Math.abs(q.auto-s.auto)<1e-9)}
+ const key=JSON.stringify(s);if(key===last)return;last=key;
+ const common={beta:s.beta,m0:1.5,price:s.price};
+ const bk=JSON.stringify([s.beta,s.price,s.r]);
+ if(!base||base.k!==bk){base={k:bk,...summarize(DATA,simulate(DATA,{...common,lab:400,cust:30,auto:1,extra:[]},Z,N),N,s.r)}}
+ scen=summarize(DATA,simulate(DATA,{...common,lab:s.lab,cust:s.cust,auto:s.auto,extra:extra(s)},Z,N),N,s.r);
+ $('f50').textContent=`${scen.curve[23].toFixed(1)}`;$('f35').textContent=`${scen.curve[8].toFixed(1)}`;
+ const g=scen.pv-base.pv;$('fpv').textContent=(g<0?'−':'')+fmt$(Math.abs(g));
+ const d50=scen.curve[23]-base.curve[23];
+ $('headline').textContent=Math.abs(d50)<0.05?'At current investment, about '+base.curve[23].toFixed(0)+' of 69 open problems are expected to fall by 2050':`Your settings ${d50>0?'add':'remove'} ${Math.abs(d50).toFixed(1)} expected solutions by 2050, ${base.curve[23].toFixed(1)} → ${scen.curve[23].toFixed(1)}`;
+ draw();table(s)}
+function draw(){const svg=$('chart'),W=svg.clientWidth||600,H=300,l=36,r=60,t=14,b=28;if(!base)return;
+ const mx=Math.max(35,Math.ceil(Math.max(...scen.curve,...base.curve)/5)*5);
+ const X=i=>l+i*(W-l-r)/23,Yv=v=>t+(H-t-b)*(1-v/mx);
+ const path=c=>Array.from(c).map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Yv(v).toFixed(1)).join('');
+ let g='';for(let v=0;v<=mx;v+=5)g+=`<line x1="${l}" x2="${W-r}" y1="${Yv(v)}" y2="${Yv(v)}" stroke="var(--rule)"/><text x="${l-6}" y="${Yv(v)+4}" text-anchor="end" font-size="12" fill="var(--soft)">${v}</text>`;
+ for(const yr of [2027,2030,2035,2040,2045,2050]){const i=yr-2027;g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--soft)">${yr}</text>`}
+ g+=`<path d="${path(base.curve)}" fill="none" stroke="var(--base)" stroke-width="2.5"/><path d="${path(scen.curve)}" fill="none" stroke="var(--acc)" stroke-width="3"/>`;
+ const yb=Yv(base.curve[23]),ys=Yv(scen.curve[23]);const sep=Math.abs(yb-ys)<16;
+ g+=`<text x="${W-r+6}" y="${ys+(sep&&ys<=yb?-4:4)}" font-size="13" font-weight="700" fill="var(--acc)">${scen.curve[23].toFixed(1)}</text>`;
+ if(Math.abs(scen.curve[23]-base.curve[23])>=0.05)g+=`<text x="${W-r+6}" y="${yb+(sep&&yb>ys?12:4)}" font-size="13" fill="var(--soft)">${base.curve[23].toFixed(1)}</text>`;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g}
+const ro=new ResizeObserver(draw);ro.observe($('chart'));
+function table(s){const f=$('fcl').value,so=$('sort').value;
+ let rows=P.map((p,i)=>({p,i,b:base.res[i],s:scen.res[i]})).filter(x=>!f||x.p[2]===f);
+ const k={gain:x=>-(x.s.p50-x.b.p50),p50:x=>-x.s.p50,yrs:x=>-(x.b.ey-x.s.ey),id:x=>0}[so];
+ rows.sort((a,b2)=>so==='id'?a.p[0].localeCompare(b2.p[0]):k(a)-k(b2));
+ const pc=v=>Math.round(v*100)+'%';
+ const cell=(b,v)=>`${pc(b)} → <b>${pc(v)}</b>${v-b>=0.005?` <span class="up">+${Math.round((v-b)*100)}</span>`:''}<div class="bar"><i style="width:${(b*100).toFixed(1)}%"></i><u style="left:calc(${(v*100).toFixed(1)}% - 1px)"></u></div>`;
+ $('tbl').tBodies[0].innerHTML=rows.map(x=>{const cl=x.p[10];const yr=x.s.med>2050?'after 2050':String(x.s.med);const dy=x.b.ey-x.s.ey;
+  return `<tr><td><b>${esc(x.p[0])}</b> ${esc(x.p[1])}</td><td class="n">${cl?'claimed 2026':cell(x.b.p35,x.s.p35)}</td><td class="n">${cl?'claimed 2026':cell(x.b.p50,x.s.p50)}</td><td class="n">${cl?'2026':yr}</td><td class="n">${cl?'':dy>=0.05?dy.toFixed(1):'0'}</td><td>${esc(bindOf(x.i,s))}</td></tr>`}).join('')}
+let tm=0;const sched=()=>{clearTimeout(tm);tm=setTimeout(run,60)};
+for(const id of ['lab','cust','conv','auto','beta','price','rate','target'])$(id).addEventListener('input',sched);
+$('fcl').addEventListener('change',()=>table(S()));$('sort').addEventListener('change',()=>table(S()));
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=PRE[b.dataset.p];for(const k of ['lab','cust','conv','auto'])$(k).value=q[k];run()});
+run();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
