@@ -1,0 +1,35 @@
+# Copies the latest interactive model and headline chart from
+# federicolarumbe/frontier-research-survey into this site.
+# Run it from the Actions tab: "Sync frontier survey" -> Run workflow.
+name: Sync frontier survey
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch latest files from the survey repo
+        run: |
+          set -euo pipefail
+          BASE=https://raw.githubusercontent.com/federicolarumbe/frontier-research-survey/main
+          curl -fsSL "$BASE/interactive/index.html" -o frontier/index.html
+          curl -fsSL "$BASE/report/figures/1-solved-by-year.png" -o images/frontier-solved-by-year.png
+
+      - name: Commit and push if anything changed
+        run: |
+          if git diff --quiet; then
+            echo "Already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add frontier/index.html images/frontier-solved-by-year.png
+          git commit -m "Sync frontier survey from federicolarumbe/frontier-research-survey"
+          git push
