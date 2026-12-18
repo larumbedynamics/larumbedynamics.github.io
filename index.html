@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Larumbe Dynamics</title>
-  <meta name="description" content="Larumbe Dynamics is an independent research and software lab in the San Francisco Bay Area, building autonomous AI systems for science, quantitative models of AI progress, and interactive books.">
+  <meta name="description" content="Larumbe Dynamics is an independent research and software lab in the San Francisco Bay Area, building autonomous AI systems for science, certified mathematics, a priced map of 74 open research problems, and interactive books.">
   <meta property="og:title" content="Larumbe Dynamics">
   <meta property="og:description" content="Autonomous research systems, and the discipline to check them.">
   <meta property="og:image" content="https://larumbedynamics.com/images/LD_Logo.png">
@@ -26,6 +26,7 @@
         <span>Larumbe Dynamics</span>
       </a>
       <nav class="nav">
+        <a href="#frontier">Frontier</a>
         <a href="#focus">Focus</a>
         <a href="#work">Work</a>
         <a href="#approach">Approach</a>
@@ -42,7 +43,7 @@
         <div class="hero-text">
           <p class="eyebrow">Independent research &amp; software lab · San Francisco Bay Area</p>
           <h1>Autonomous research systems, <em>and the discipline to check them.</em></h1>
-          <p class="lede">We build AI agents that carry out real scientific work end to end, and the gates, audits and preregistration that make their results worth trusting. Alongside, we model where AI progress is heading and turn the classics into books you can step inside.</p>
+          <p class="lede">We build AI agents that carry out real scientific work end to end, and the gates, audits and preregistration that make their results worth trusting. Alongside, we map where AI can move the open problems of science and turn the classics into books you can step inside.</p>
           <div class="hero-actions">
             <a class="btn" href="#work">See the work</a>
             <a class="btn btn-ghost" href="#contact">Get in touch</a>
@@ -60,23 +61,64 @@
       </div>
     </section>
 
-    <!-- Focus -->
-    <section class="section" id="focus">
+    <!-- Frontier -->
+    <section class="section" id="frontier">
       <div class="wrap">
         <div class="section-head">
-          <p class="kicker">01 — Focus</p>
+          <p class="kicker">01 — Context</p>
+          <h2>74 open problems, and where AI moves them</h2>
+          <p class="lede">A first-pass survey, December 2026, of 74 major unsolved problems as they are worked on in the United States, from the Riemann Hypothesis and dark matter to Alzheimer's disease and the alignment of superhuman AI. For each one we estimate who works on it, what the US spends, what solving it would cost and be worth, how much AI can help, and which other problems it unlocks. A Monte Carlo model turns those estimates into expected solve dates under different funding and AI-investment scenarios.</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><span class="stat-num">74</span><span class="stat-label">open problems across mathematics, physics, life sciences, medicine, energy and computing</span></div>
+          <div class="stat"><span class="stat-num">$105–255B</span><span class="stat-label">a year of US spending touches them, 70% of it corporate</span></div>
+          <div class="stat"><span class="stat-num">≈ 26</span><span class="stat-label">of the 69 still open are expected to be solved by 2050 at current trends</span></div>
+          <div class="stat"><span class="stat-num">+3</span><span class="stat-label">more from a large AGI push, worth about $5.5 trillion in present value</span></div>
+        </div>
+
+        <div class="frontier-grid">
+          <figure class="chart">
+            <img src="images/frontier-solved-by-year.png" alt="Line chart of the expected number of the 69 open problems solved, 2027 to 2050: baseline 26.1, lab compute doubled 26.9, research AI spend times five 26.5, AGI-accelerated 29.4, and conventional funding of an extra $10 billion a year 30.4." width="1344" height="756" loading="lazy">
+            <figcaption>Expected solutions by 2050 under each lever, 3,000 draws per scenario. AI levers add one to three; $10B a year of conventional funding adds four.</figcaption>
+          </figure>
+          <div class="findings">
+            <h3>What the survey finds</h3>
+            <ul>
+              <li><strong>AI helps most where answers can be checked.</strong> Proof-bound problems are limited by AI capability; experiment-bound ones, like dark matter or carbon removal, hit a ceiling at 1.2–3× speed-up.</li>
+              <li><strong>Adoption beats compute.</strong> Labs already spend about $400B a year, so another $10B barely moves capability; the same money spent by research groups brings adoption about a year earlier in every field.</li>
+              <li><strong>Money follows markets, not difficulty.</strong> Medicine and computing take about 85% of the spend; the 13 mathematics problems together get $75–360M a year.</li>
+              <li><strong>Six hubs unlock the most downstream work,</strong> among them AI protein design, the immune system's code, automated science and chemical reaction network theory.</li>
+              <li><strong>Alignment lags capability.</strong> A 35% chance of solving it by 2050 at current funding, 55% with a focused $10B program; the AI-accelerated dates assume it keeps pace.</li>
+            </ul>
+            <p class="note">Built from public sources by Claude (Anthropic) with Federico Larumbe. Not peer reviewed; most spending and cost figures are modeled, with low confidence, and every record lists its sources and gaps.</p>
+            <div class="links">
+              <a href="frontier/">Interactive model</a>
+              <a href="https://github.com/federicolarumbe/frontier-research-survey/blob/main/report/frontier-research-survey.md" target="_blank" rel="noopener">Full report ↗</a>
+              <a href="https://github.com/federicolarumbe/frontier-research-survey" target="_blank" rel="noopener">Data &amp; code ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Focus -->
+    <section class="section section-alt" id="focus">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">02 — Focus</p>
           <h2>What we work on</h2>
         </div>
         <div class="focus-grid">
           <article class="focus">
             <span class="focus-num">A</span>
             <h3>Agentic science</h3>
-            <p>Multi-agent pipelines that plan, run and close scientific analyses on their own: frozen protocols, fixture-tested gates, and a ledger for every number that enters the record. Our first domain is exoplanet candidate vetting in NASA TESS photometry.</p>
+            <p>Multi-agent pipelines that plan, run and close scientific analyses on their own: frozen protocols, fixture-tested gates, and a ledger for every number that enters the record. Our domains are exoplanet candidate vetting in NASA TESS photometry and exactly certified results on the dynamics of reaction networks.</p>
           </article>
           <article class="focus">
             <span class="focus-num">B</span>
             <h3>AI forecasting &amp; alignment</h3>
-            <p>Quantitative models of AI progress and recursive self-improvement, with explicit uncertainty, alongside close reading of the alignment and interpretability literature.</p>
+            <p>Quantitative models of AI progress, from recursive self-improvement to a priced map of 74 open research problems, with explicit uncertainty, alongside close reading of the alignment and interpretability literature.</p>
           </article>
           <article class="focus">
             <span class="focus-num">C</span>
@@ -93,14 +135,63 @@
     </section>
 
     <!-- Work -->
-    <section class="section section-alt" id="work">
+    <section class="section" id="work">
       <div class="wrap">
         <div class="section-head">
-          <p class="kicker">02 — Selected work</p>
+          <p class="kicker">03 — Selected work</p>
           <h2>Projects</h2>
         </div>
 
         <div class="work-list">
+          <article class="work">
+            <div class="work-meta">
+              <span class="tag">Research</span>
+              <span class="status">Dec 2026</span>
+            </div>
+            <div class="work-body">
+              <div>
+                <h3>US frontier research survey</h3>
+                <p>A priced map of 74 unsolved frontier problems: US groups, spending, cost to solve, value if solved, AI tractability and the dependency graph between them, with a solve-date model under funding and AGI scenarios. The data, model and report are open.</p>
+                <div class="links">
+                  <a href="frontier/">Interactive model</a>
+                  <a href="https://github.com/federicolarumbe/frontier-research-survey" target="_blank" rel="noopener">GitHub ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="work">
+            <div class="work-meta">
+              <span class="tag">Mathematics</span>
+              <span class="status">Certified</span>
+            </div>
+            <div class="work-body">
+              <div>
+                <h3>Oscillations in three-reaction networks</h3>
+                <p>Two open questions from Banaji, Boros and Hofbauer (2024) on small mass-action systems, answered with exact, computer-checked certificates: every nondegenerate Andronov–Hopf bifurcation in a quadratic (3,3,2) network is inherited from a planar one, and in their cases 9 and 10 a network with no Hopf bifurcation has no periodic orbit at all. A separate, fresh-context AI review re-derived the (3,3,2) proof with its own code. Chemical reaction network theory is one of the survey's six hub problems. Produced with an AI agent (Claude); not yet peer reviewed.</p>
+                <div class="links">
+                  <a href="https://github.com/federicolarumbe/three-reaction-networks-certified" target="_blank" rel="noopener">Notes, code &amp; certificates ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="work">
+            <div class="work-meta">
+              <span class="tag">Mathematics</span>
+              <span class="status">Certified</span>
+            </div>
+            <div class="work-body">
+              <div>
+                <h3>Hopf bifurcations in the multisite phosphorylation cycle</h3>
+                <p>The three-site phosphorylation cycle, a basic motif of cell signaling, has a supercritical Hopf bifurcation at an exactly certified rational steady state, so it can sustain stable oscillations. Alongside, an independent re-verification in exact integer arithmetic of Vassena's 2026 theorem that the two-site cycle cannot oscillate under mass action. Produced with an AI agent (Claude); not yet peer reviewed.</p>
+                <div class="links">
+                  <a href="https://github.com/federicolarumbe/multisite-phosphorylation-hopf-certified" target="_blank" rel="noopener">Code &amp; certificates ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
           <article class="work">
             <div class="work-meta">
               <span class="tag">Research</span>
@@ -165,7 +256,7 @@
     <section class="section" id="approach">
       <div class="wrap">
         <div class="section-head">
-          <p class="kicker">03 — Approach</p>
+          <p class="kicker">04 — Approach</p>
           <h2>How we work</h2>
         </div>
         <ol class="principles">
@@ -182,6 +273,10 @@
             <p>A careful "no planet here" is a result. So is a forecast whose interval is honestly wide.</p>
           </li>
           <li>
+            <h3>Certify what can be certified.</h3>
+            <p>Where an answer can be checked by machine, we ship the checker: exact arithmetic, saved outputs, and a script that re-runs it in minutes. And we say plainly what has not been peer reviewed.</p>
+          </li>
+          <li>
             <h3>Make it legible.</h3>
             <p>Whether it is a paper, a model or a book, it should be something a curious person can follow.</p>
           </li>
@@ -193,7 +288,7 @@
     <section class="section contact" id="contact">
       <div class="wrap contact-inner">
         <div>
-          <p class="kicker">04 — Contact</p>
+          <p class="kicker">05 — Contact</p>
           <h2>Collaborations, questions, ideas.</h2>
           <p class="lede">We are happy to hear from researchers, builders and readers.</p>
         </div>
