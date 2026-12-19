@@ -65,14 +65,14 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </div>
 <div class="panel">
 <div class="presets" id="presets"></div>
-<p class="note" style="margin:-8px 0 12px">Transformative AGI also raises the return on compute by 0.15 (0.25 to 0.40) in the scenario only. The grey baseline keeps the return-on-compute slider, so it stays at today's world.</p>
+<p class="note" style="margin:-8px 0 12px">Transformative AI also raises the return on compute by 0.15 (0.25 to 0.40) in the scenario only. The grey baseline keeps the return-on-compute slider, so it stays at today's world.</p>
 <div class="ctl"><label for="lab">Frontier AI lab investment <output id="o-lab"></output></label><input type="range" id="lab" min="100" max="2000" step="10" value="400"><small>Training compute and model research, US, per year. Today about $400B.</small></div>
 <div class="ctl"><label for="cust">Research customers' AI spend <output id="o-cust"></output></label><input type="range" id="cust" min="5" max="300" step="5" value="30"><small>Universities, national labs, biotech and institutes buying model access and AI-run labs. Modeled baseline $30B.</small></div>
 <div class="ctl"><label for="conv">Extra conventional funding <output id="o-conv"></output></label><input type="range" id="conv" min="0" max="50" step="0.5" value="0"><small>People, instruments and facilities, split evenly across</small>
 <select id="target" aria-label="Where extra conventional funding goes" style="margin-top:6px;width:100%"></select></div>
 <div class="ctl"><label for="auto">Lab automation <output id="o-auto"></output></label><input type="range" id="auto" min="1" max="4" step="0.1" value="1"><small>Raises the experiment ceiling that compute alone cannot lift.</small></div>
-<div class="ctl"><label for="dbeta">Extra return on compute from AGI (+β) <output id="o-dbeta"></output></label><input type="range" id="dbeta" min="0" max="0.25" step="0.01" value="0"><small>Scenario only: how much better AGI turns compute into research insight. The baseline is not changed. Transformative AGI uses +0.15.</small></div>
-<div class="ctl"><label for="sim">Simulation replaces experiments <output id="o-sim"></output></label><input type="range" id="sim" min="0" max="0.9" step="0.05" value="0"><small>Long-run share of experiments that trusted AI simulation replaces (scaled by each problem's AI tractability; half-way by 2033). Lifts the experiment ceiling. Transformative AGI uses 90%, about half of experiments by 2035.</small></div>
+<div class="ctl"><label for="dbeta">Extra return on compute from AI (+β) <output id="o-dbeta"></output></label><input type="range" id="dbeta" min="0" max="0.25" step="0.01" value="0"><small>Scenario only: how much better AI turns compute into research insight. The baseline is not changed. Transformative AI uses +0.15.</small></div>
+<div class="ctl"><label for="sim">Simulation replaces experiments <output id="o-sim"></output></label><input type="range" id="sim" min="0" max="0.9" step="0.05" value="0"><small>Long-run share of experiments that trusted AI simulation replaces (scaled by each problem's AI tractability; half-way by 2033). Lifts the experiment ceiling. Transformative AI uses 90%, about half of experiments by 2035.</small></div>
 <hr>
 <div class="ctl"><label for="beta">Return on compute (β) <output id="o-beta"></output></label><input type="range" id="beta" min="0.1" max="0.5" step="0.01" value="0.25"><small>The least known parameter. 0.12 pessimistic, 0.25 central, 0.40 optimistic.</small></div>
 <div class="ctl"><label for="price">Compute price-performance gain <output id="o-price"></output></label><input type="range" id="price" min="1.1" max="1.6" step="0.01" value="1.35"><small>Per year.</small></div>
@@ -117,7 +117,7 @@ function summarize(D0,T,N,r){const n=D0.p.length,res=[];const curve=new Float64A
 
 const P=DATA.p,n=P.length,N=2000,Z=normals(N,n,7),$=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PRE={"Current investment":{lab:400,cust:30,conv:0,auto:1},"AGI-accelerated":{lab:800,cust:150,conv:0,auto:2},"Labs ×5":{lab:2000,cust:30,conv:0,auto:1},"Customers ×10":{lab:400,cust:300,conv:0,auto:1},"+$10B conventional":{lab:400,cust:30,conv:10,auto:1},"Transformative AGI":{lab:800,cust:150,conv:0,auto:2,sim:0.9,dbeta:0.15}};
+const PRE={"Current investment":{lab:400,cust:30,conv:0,auto:1},"AI-accelerated science":{lab:800,cust:150,conv:0,auto:2},"Labs ×5":{lab:2000,cust:30,conv:0,auto:1},"Customers ×10":{lab:400,cust:300,conv:0,auto:1},"+$10B conventional":{lab:400,cust:30,conv:10,auto:1},"Transformative AI":{lab:800,cust:150,conv:0,auto:2,sim:0.9,dbeta:0.15}};
 $('presets').innerHTML=Object.keys(PRE).map(k=>`<button type="button" data-p="${esc(k)}">${esc(k)}</button>`).join('');
 const cls=Object.entries(DATA.cl);
 $('target').innerHTML='<option value="all">all open problems</option>'+cls.map(([k,v])=>`<option value="c:${k}">${esc(v)}</option>`).join('')+P.filter(p=>!p[10]).map(p=>`<option value="p:${esc(p[0])}">${esc(p[0]+' '+p[1])}</option>`).join('');
